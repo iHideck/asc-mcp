@@ -137,12 +137,10 @@ describe('MCP サーバー', () => {
       }),
       expect.objectContaining({
         name: 'set_price',
-        _meta: { 'anthropic/requiresUserInteraction': true },
         inputSchema: expect.objectContaining({ required: ['bundleId', 'price'] }),
       }),
       expect.objectContaining({
         name: 'set_availability',
-        _meta: { 'anthropic/requiresUserInteraction': true },
         inputSchema: expect.objectContaining({ required: ['bundleId'] }),
       }),
       expect.objectContaining({

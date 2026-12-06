@@ -18,8 +18,8 @@ An unofficial MCP server for the App Store Connect API. Install it as a Claude C
 | `set_review_detail` | Sets the review notes of the editable version and whether the app requires sign-in. Reports a missing contact or demo account. |
 | `copy_review_contact` | Copies the App Review contact from a version of another app. Does not return the contact details. |
 | `set_app_info` | Sets the categories, the content rights declaration, and the age rating answers in App Information. Returns the age rating that the App Store assigns, and warns about age rating questions that are not answered. |
-| `set_price` | Sets the app price. The only supported price is free. Each call requires your confirmation. |
-| `set_availability` | Sets the territories where the app is available. Pass a list of territories or an app to match. Each call requires your confirmation. |
+| `set_price` | Sets the app price. The only supported price is free. |
+| `set_availability` | Sets the territories where the app is available. Pass a list of territories or an app to match. |
 | `get_subscriptions` | Returns the auto-renewable subscription groups and subscriptions of an app, with their localized text, review screenshot, territories, prices, and free trials. |
 | `ensure_subscription` | Creates or updates a subscription group and a subscription: product ID, duration, reference name, Family Sharing, localized display names and descriptions, review notes, and review screenshot. Changes only the values that differ. |
 | `set_subscription_price` | Sets the territories of a subscription and its price in every territory, from the price in a base territory. Each call requires your confirmation. |
@@ -79,7 +79,7 @@ The MCP server also works in other MCP clients, such as Claude Desktop and Curso
 
 To run the server from source instead, run `git clone https://github.com/iHideck/asc-mcp.git` and `npm ci --prefix asc-mcp/plugin`. Then set `"command": "node"` and `"args": ["/absolute/path/to/asc-mcp/plugin/src/index.ts"]`.
 
-Tools that release or change the price or territories ask for confirmation only in Claude Code. In other clients, set the client to ask before it calls those tools. To make every tool that writes return the request instead of sending it, add `"ASC_READ_ONLY": "1"` to `env`.
+Tools that release, or change the prices or free trials of subscriptions, ask for confirmation only in Claude Code. In other clients, set the client to ask before it calls those tools. To make every tool that writes return the request instead of sending it, add `"ASC_READ_ONLY": "1"` to `env`.
 
 ## Development
 
