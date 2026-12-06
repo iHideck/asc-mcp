@@ -6,9 +6,9 @@ description: Takes an App Store release (preparing the next version, setting up 
 
 Use the asc-mcp tools to take the next version from preparation to release. If you do not know the bundle ID of the app, look it up with `list_apps`.
 
-Each time you call a tool that you cannot undo (`release_version`, `set_phased_release`, `set_price`, `set_availability`, `set_subscription_price`, and `set_introductory_offer`), Claude Code asks the user to confirm. Before you call one, describe in text what it will do, and call it only after the user agrees.
+Each time you call a tool that you cannot undo (`release_version`, `set_phased_release`, `set_subscription_price`, and `set_introductory_offer`), Claude Code asks the user to confirm. Before you call one, describe in text what it will do, and call it only after the user agrees.
 
-`submit_for_review` and `cancel_review` do not ask for confirmation, because you can withdraw a submission. Call them without waiting when the user has asked to submit or to withdraw, so that the work continues while the user is away.
+`submit_for_review`, `cancel_review`, `set_price`, and `set_availability` do not ask for confirmation, because you can undo them. Call them without waiting when the user has asked to submit or to withdraw, so that the work continues while the user is away.
 
 ## 1. Check the current state
 

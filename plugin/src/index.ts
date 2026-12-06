@@ -383,7 +383,7 @@ server.registerTool(
   {
     title: 'Set price',
     description:
-      "Sets the app price. The only supported price is free. Creates a price schedule with the free price point of the base territory. If the app is already free, returns without changes. For a released app, the change reaches users immediately, without App Review. Each call requires the user's confirmation. Returns the price before and after the change.",
+      'Sets the app price. The only supported price is free. Creates a price schedule with the free price point of the base territory. If the app is already free, returns without changes. For a released app, the change reaches users immediately, without App Review. Returns the price before and after the change.',
     inputSchema: z.object({
       bundleId: appArguments.bundleId,
       price: z.literal('FREE').describe('Price. The only supported value is FREE'),
@@ -397,7 +397,6 @@ server.registerTool(
       idempotentHint: true,
       openWorldHint: true,
     },
-    _meta: NEEDS_APPROVAL,
   },
   async ({ bundleId, baseTerritory }) =>
     json(await setFreePrice(await getClient(), { bundleId, baseTerritory })),
@@ -408,7 +407,7 @@ server.registerTool(
   {
     title: 'Set territories',
     description:
-      "Sets the territories where the app is available. Pass either a list of territory IDs (territories) or the bundle ID of an app whose territories to match (sameAsApp), not both. Makes the app available only in those territories and removes it from all others. Creates the availability settings if they do not exist; otherwise changes each territory. For a released app, the change reaches users immediately, without App Review. Does not change availability on Mac or Apple Vision Pro, because the API does not support it. Each call requires the user's confirmation. Returns the territories before and after the change.",
+      'Sets the territories where the app is available. Pass either a list of territory IDs (territories) or the bundle ID of an app whose territories to match (sameAsApp), not both. Makes the app available only in those territories and removes it from all others. Creates the availability settings if they do not exist; otherwise changes each territory. For a released app, the change reaches users immediately, without App Review. Does not change availability on Mac or Apple Vision Pro, because the API does not support it. Returns the territories before and after the change.',
     inputSchema: z.object({
       bundleId: appArguments.bundleId,
       territories: z
@@ -436,7 +435,6 @@ server.registerTool(
       idempotentHint: true,
       openWorldHint: true,
     },
-    _meta: NEEDS_APPROVAL,
   },
   async (request) => json(await setAvailability(await getClient(), request)),
 );
